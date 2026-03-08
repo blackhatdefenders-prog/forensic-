@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BlackHatDefenders | Cyber Crime Evidence Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  /* ==============================
+     CSS VARIABLES & RESET
+  ============================== */
+  :root {
+    --bg-primary: #020b12;
+    --bg-secondary: #061420;
+    --bg-card: #0a1f30;
+    --bg-card2: #0d2035;
+    --accent-green: #00ff9d;
+    --accent-cyan: #00d4ff;
+    --accent-red: #ff003c;
+    --accent-orange: #ff6b00;
+    --text-primary: #e0f4ff;
+    --text-secondary: #7ab3cc;
+    --text-dim: #3a6a82;
+    --border: #0e3a55;
+    --border-bright: #00d4ff44;
+    --glow-green: 0 0 20px #00ff9d55;
+    --glow-cyan: 0 0 20px #00d4ff55;
+    --glow-red: 0 0 20px #ff003c55;
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+  ::-webkit-scrollbar-thumb { background: var(--accent-cyan); border-radius: 3px; }
+
+  /* ==============================
+     MATRIX CANVAS BACKGROUND
+  ============================== */
+  #matrix-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  /* ==============================
+     NAVIGATION
+  ============================== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(2, 11, 18, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--accent-green);
+    text-shadow: var(--glow-green);
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+  }
+
+  .nav-logo i { color: var(--accent-cyan); font-size: 1.3rem; }
+
+  .nav-links {
+    display: flex;
+    gap: 0.2rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .nav-links a:hover {
+    color: var(--accent-cyan);
+    border-color: var(--border-bright);
+    background: rgba(0,212,255,0.05);
+    text-shadow: var(--glow-cyan);
+  }
+
+  .hamburger { display: none; background: none; border: none; color: var(--accent-cyan); font-size: 1.4rem; cursor: pointer; }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: rgba(2,11,18,0.98);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    z-index: 999;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--text-secondary); text-decoration: none; font-weight: 600; padding: 0.5rem 0; border-bottom: 1px solid var(--border); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; }
+
+  /* ==============================
+     SECTION WRAPPERS
+  ============================== */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 2rem 60px;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-cyan);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid var(--border-bright);
+    padding: 0.25rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    background: rgba(0,212,255,0.04);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+
+  .section-title span { color: var(--accent-green); text-shadow: var(--glow-green); }
+  .section-divider { width: 60px; height: 2px; background: linear-gradient(90deg, var(--accent-cyan), transparent); margin: 1rem auto 0; }
+
+  /* ==============================
+     HERO SECTION
+  ============================== */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 64px;
+    background: radial-gradient(ellipse at 20% 50%, rgba(0,212,255,0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(0,255,157,0.03) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-green);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--accent-green);
+    box-shadow: var(--glow-green);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title .line1 { color: var(--text-primary); }
+  .hero-title .line2 { color: var(--accent-cyan); text-shadow: var(--glow-cyan); }
+  .hero-title .line3 { color: var(--accent-green); text-shadow: var(--glow-green); }
+
+  .hero-desc {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    font-weight: 500;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* ==============================
+     BUTTONS
+  ============================== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    transition: left 0.4s;
+  }
+
+  .btn:hover::before { left: 100%; }
+
+  .btn-primary {
+    background: var(--accent-green);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0,255,157,0.3);
+  }
+  .btn-primary:hover { background: #00ffb0; box-shadow: 0 0 30px rgba(0,255,157,0.5); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+    box-shadow: inset 0 0 0 0 var(--accent-cyan);
+  }
+  .btn-secondary:hover { background: rgba(0,212,255,0.1); box-shadow: var(--glow-cyan); transform: translateY(-2px); }
+
+  .btn-danger {
+    background: var(--accent-red);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255,0,60,0.3);
+  }
+  .btn-danger:hover { box-shadow: var(--glow-red); transform: translateY(-2px); }
+
+  .btn-outline-green {
+    background: transparent;
+    color: var(--accent-green);
+    border: 1px solid var(--accent-green);
+  }
+  .btn-outline-green:hover { background: rgba(0,255,157,0.08); box-shadow: var(--glow-green); transform: translateY(-2px); }
+
+  .btn-full { width: 100%; justify-content: center; }
+
+  /* ==============================
+     HERO VISUAL PANEL
+  ============================== */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cyber-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 0 40px rgba(0,212,255,0.08), inset 0 0 40px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cyber-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    animation: scanline 3s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: var(--accent-red); box-shadow: 0 0 8px var(--accent-red); }
+  .dot-orange { background: var(--accent-orange); box-shadow: 0 0 8px var(--accent-orange); }
+  .dot-green { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+
+  .panel-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-left: auto;
+    letter-spacing: 0.1em;
+  }
+
+  .panel-log {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+
+  .log-line { display: flex; gap: 0.8rem; }
+  .log-time { color: var(--text-dim); min-width: 80px; }
+  .log-msg.success { color: var(--accent-green); }
+  .log-msg.info { color: var(--accent-cyan); }
+  .log-msg.warning { color: var(--accent-orange); }
+  .log-msg.danger { color: var(--accent-red); }
+
+  .panel-progress {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .prog-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    margin-bottom: 0.4rem;
+  }
+
+  .prog-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+
+  .prog-fill {
+    height: 100%;
+    border-radius: 2px;
+    animation: prog-anim 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes prog-anim { 0% { opacity: 0.7; } 100% { opacity: 1; } }
+
+  .prog-fill.green { background: var(--accent-green); box-shadow: var(--glow-green); width: 87%; }
+  .prog-fill.cyan { background: var(--accent-cyan); box-shadow: var(--glow-cyan); width: 64%; }
+  .prog-fill.orange { background: var(--accent-orange); width: 42%; }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--accent-cyan); box-shadow: var(--glow-cyan); }
+  .stat-num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--accent-green); text-shadow: var(--glow-green); }
+  .stat-label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+
+  /* ==============================
+     ABOUT SECTION
+  ============================== */
+  #about {
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.8;
+    font-weight: 500;
+  }
+
+  .feature-list { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .feature-list li i { color: var(--accent-green); margin-top: 3px; font-size: 0.9rem; flex-shrink: 0; }
+
+  .about-cards { display: flex; flex-direction: column; gap: 1rem; }
+
+  .about-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-cyan);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    transition: all 0.2s;
+  }
+
+  .about-card:hover { border-color: var(--accent-cyan); box-shadow: var(--glow-cyan); transform: translateX(4px); }
+  .about-card h4 { font-family: var(--font-display); font-size: 0.9rem; color: var(--accent-cyan); margin-bottom: 0.4rem; letter-spacing: 0.05em; }
+  .about-card p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ==============================
+     CARDS / GRID HELPERS
+  ============================== */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover { border-color: var(--border-bright); box-shadow: 0 0 30px rgba(0,212,255,0.06); }
+
+  /* ==============================
+     FORMS
+  ============================== */
+  .form-group { margin-bottom: 1.3rem; }
+
+  label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.45rem;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.7rem 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 2px rgba(0,212,255,0.1);
+  }
+
+  select option { background: var(--bg-secondary); }
+  textarea { resize: vertical; min-height: 100px; }
+
+  .form-error { color: var(--accent-red); font-size: 0.78rem; margin-top: 0.3rem; display: none; font-family: var(--font-mono); }
+  .form-error.show { display: block; }
+
+  .form-success {
+    background: rgba(0,255,157,0.08);
+    border: 1px solid rgba(0,255,157,0.3);
+    border-radius: 6px;
+    padding: 1rem 1.5rem;
+    color: var(--accent-green);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    display: none;
+    margin-top: 1rem;
+  }
+
+  .form-success.show { display: block; }
+
+  /* ==============================
+     REPORT INCIDENT SECTION
+  ============================== */
+  #report { background: var(--bg-primary); }
+
+  .report-form-wrap { max-width: 700px; margin: 0 auto; }
+
+  /* ==============================
+     EVIDENCE UPLOAD SECTION
+  ============================== */
+  #upload { background: var(--bg-secondary); }
+
+  .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  .drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: var(--bg-primary);
+    position: relative;
+  }
+
+  .drop-zone.drag-over { border-color: var(--accent-cyan); background: rgba(0,212,255,0.04); box-shadow: var(--glow-cyan); }
+  .drop-zone i { font-size: 2.5rem; color: var(--text-dim); margin-bottom: 1rem; display: block; }
+  .drop-zone h4 { color: var(--text-primary); font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .drop-zone p { color: var(--text-dim); font-size: 0.82rem; }
+  .drop-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+  /* URL Input */
+  .url-input-wrap { display: flex; gap: 0.5rem; }
+  .url-input-wrap input { flex: 1; }
+
+  /* Evidence table */
+  .evidence-table-wrap { overflow-x: auto; margin-top: 1.5rem; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  thead tr { background: var(--bg-primary); }
+  th { padding: 0.7rem 1rem; text-align: left; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid var(--border); }
+  td { padding: 0.7rem 1rem; border-bottom: 1px solid rgba(14,58,85,0.4); color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.78rem; vertical-align: middle; }
+  tr:hover td { background: rgba(0,212,255,0.02); }
+
+  .hash-val { color: var(--accent-cyan); font-size: 0.7rem; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+  .badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 3px; font-size: 0.68rem; font-family: var(--font-mono); }
+  .badge-green { background: rgba(0,255,157,0.12); color: var(--accent-green); border: 1px solid rgba(0,255,157,0.2); }
+  .badge-cyan { background: rgba(0,212,255,0.12); color: var(--accent-cyan); border: 1px solid rgba(0,212,255,0.2); }
+  .badge-orange { background: rgba(255,107,0,0.12); color: var(--accent-orange); border: 1px solid rgba(255,107,0,0.2); }
+
+  .del-btn { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 0.9rem; transition: color 0.2s; padding: 0; }
+  .del-btn:hover { color: var(--accent-red); }
+
+  /* ==============================
+     TIMELINE SECTION
+  ============================== */
+  #timeline { background: var(--bg-primary); }
+
+  .timeline-wrap { position: relative; padding-left: 2rem; }
+  .timeline-wrap::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--accent-cyan), transparent); }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    animation: fadeSlideIn 0.4s ease;
+    transition: border-color 0.2s;
+  }
+
+  .timeline-item:hover { border-color: var(--border-bright); }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.55rem;
+    top: 1.2rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: var(--glow-cyan);
+    border: 2px solid var(--bg-primary);
+  }
+
+  @keyframes fadeSlideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+
+  .tl-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+  .tl-name { font-weight: 700; color: var(--text-primary); font-size: 0.95rem; }
+  .tl-time { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); }
+  .tl-hash { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent-cyan); margin-top: 0.4rem; word-break: break-all; }
+  .tl-meta { margin-top: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .empty-state { text-align: center; padding: 3rem; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.85rem; }
+  .empty-state i { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+  /* ==============================
+     GENERATE REPORT SECTION
+  ============================== */
+  #forensic { background: var(--bg-secondary); }
+
+  .forensic-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .forensic-inner p { color: var(--text-secondary); margin-bottom: 2rem; font-size: 1rem; line-height: 1.7; font-weight: 500; }
+
+  .report-preview {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: left;
+    margin-bottom: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 2;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .report-preview::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(transparent, var(--bg-primary));
+  }
+
+  .report-line-green { color: var(--accent-green); }
+  .report-line-cyan { color: var(--accent-cyan); }
+  .report-line-dim { color: var(--text-dim); }
+
+  /* ==============================
+     VERIFY HASH SECTION
+  ============================== */
+  #verify { background: var(--bg-primary); }
+
+  .verify-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+
+  .verify-result {
+    margin-top: 1.5rem;
+    padding: 1.2rem;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    display: none;
+  }
+
+  .verify-result.match { display: block; background: rgba(0,255,157,0.08); border: 1px solid rgba(0,255,157,0.3); color: var(--accent-green); }
+  .verify-result.no-match { display: block; background: rgba(255,0,60,0.08); border: 1px solid rgba(255,0,60,0.3); color: var(--accent-red); }
+
+  /* ==============================
+     CONTACT SECTION
+  ============================== */
+  #contact {
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    text-align: center;
+  }
+
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; font-weight: 500; margin-bottom: 2rem; }
+
+  .contact-link-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    display: inline-block;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .contact-link-card:hover { border-color: var(--accent-green); box-shadow: var(--glow-green); transform: translateY(-4px); }
+  .contact-link-card i { font-size: 2rem; color: var(--accent-green); margin-bottom: 0.8rem; display: block; }
+  .contact-link-card span { display: block; color: var(--text-primary); font-weight: 700; font-size: 1rem; font-family: var(--font-display); letter-spacing: 0.04em; }
+
+  /* ==============================
+     FOOTER
+  ============================== */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--accent-green);
+    text-shadow: var(--glow-green);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-tagline { color: var(--text-dim); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
+  .footer-copy { color: var(--text-dim); font-size: 0.78rem; }
+
+  /* ==============================
+     TOAST NOTIFICATION
+  ============================== */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    background: var(--bg-card2);
+    border: 1px solid var(--accent-cyan);
+    border-radius: 6px;
+    padding: 0.8rem 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.3s;
+    max-width: 320px;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ==============================
+     LOADER / SPINNER
+  ============================== */
+  .spin { animation: spin 1s linear infinite; display: inline-block; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* ==============================
+     BLINKING CURSOR ANIMATION
+  ============================== */
+  .blink { animation: blink 1.2s step-end infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* Glitch text effect */
+  .glitch {
+    position: relative;
+  }
+
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+
+  .glitch::before {
+    color: var(--accent-red);
+    animation: glitch-before 3s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  }
+
+  .glitch::after {
+    color: var(--accent-cyan);
+    animation: glitch-after 3s infinite;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  }
+
+  @keyframes glitch-before {
+    0%,90%,100%{transform:translate(0)} 92%{transform:translate(-3px, 1px)} 94%{transform:translate(3px,-1px)} 96%{transform:translate(0)}
+  }
+  @keyframes glitch-after {
+    0%,88%,100%{transform:translate(0)} 90%{transform:translate(3px,1px)} 92%{transform:translate(-3px,-1px)} 94%{transform:translate(0)}
+  }
+
+  /* ==============================
+     RESPONSIVE
+  ============================== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-visual { display: none; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+
+    .about-grid { grid-template-columns: 1fr; }
+    .upload-grid { grid-template-columns: 1fr; }
+    .verify-grid { grid-template-columns: 1fr; }
+
+    section { padding: 80px 1rem 50px; }
+    .card { padding: 1.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    .stats-row { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; }
+    .hero-btns .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Matrix rain canvas background animation -->
+<canvas id="matrix-canvas"></canvas>
+
+<!-- ==============================
+     NAVIGATION
+============================== -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <i class="fas fa-shield-halved"></i>
+    BlackHatDefenders
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#report">Report</a></li>
+    <li><a href="#upload">Evidence</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#forensic">Report</a></li>
+    <li><a href="#verify">Verify</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMobile()" aria-label="Menu"><i class="fas fa-bars"></i></button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#report" onclick="closeMobile()">Report Incident</a>
+  <a href="#upload" onclick="closeMobile()">Upload Evidence</a>
+  <a href="#timeline" onclick="closeMobile()">Timeline</a>
+  <a href="#forensic" onclick="closeMobile()">Generate Report</a>
+  <a href="#verify" onclick="closeMobile()">Verify Hash</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ==============================
+     HOME / HERO SECTION
+============================== -->
+<section id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <!-- Left: Text content -->
+      <div class="hero-content">
+        <div class="hero-tag">
+          <i class="fas fa-circle-dot blink" style="color:var(--accent-green);font-size:0.6rem;"></i>
+          SECURE FORENSICS SYSTEM — ACTIVE
+        </div>
+        <h1 class="hero-title">
+          <span class="line1">CYBER CRIME</span><br/>
+          <span class="line2 glitch" data-text="EVIDENCE">EVIDENCE</span><br/>
+          <span class="line3">COLLECTION PORTAL</span>
+        </h1>
+        <p class="hero-desc">
+          BlackHatDefenders provides a secure, forensics-grade platform for victims of cybercrime to upload, timestamp, hash, and document digital evidence — ready for legal investigation and law enforcement.
+        </p>
+        <div class="hero-btns">
+          <a href="#report" class="btn btn-primary"><i class="fas fa-triangle-exclamation"></i> Report Incident</a>
+          <a href="#upload" class="btn btn-secondary"><i class="fas fa-upload"></i> Upload Evidence</a>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-num" id="statCases">0</div>
+            <div class="stat-label">Cases</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="statEvidence">0</div>
+            <div class="stat-label">Evidence</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">SHA256</div>
+            <div class="stat-label">Hash Method</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Cyber panel -->
+      <div class="hero-visual">
+        <div class="cyber-panel">
+          <div class="panel-header">
+            <div class="panel-dot dot-red"></div>
+            <div class="panel-dot dot-orange"></div>
+            <div class="panel-dot dot-green"></div>
+            <span class="panel-title">BHD-FORENSIC-CONSOLE v2.4</span>
+          </div>
+          <div class="panel-log" id="panelLog">
+            <div class="log-line"><span class="log-time">08:14:22</span><span class="log-msg success">[ OK ] System initialized</span></div>
+            <div class="log-line"><span class="log-time">08:14:23</span><span class="log-msg info">[ -- ] Encryption module loaded</span></div>
+            <div class="log-line"><span class="log-time">08:14:24</span><span class="log-msg info">[ -- ] SHA256 engine ready</span></div>
+            <div class="log-line"><span class="log-time">08:14:25</span><span class="log-msg success">[ OK ] Evidence vault connected</span></div>
+            <div class="log-line"><span class="log-time">08:14:26</span><span class="log-msg warning">[ !! ] Monitoring network traffic</span></div>
+            <div class="log-line"><span class="log-time">08:14:27</span><span class="log-msg success">[ OK ] Portal ready for submissions</span></div>
+            <div class="log-line"><span class="log-time">08:14:28</span><span class="log-msg danger">[ >> ] Awaiting incident reports...</span></div>
+          </div>
+          <div class="panel-progress">
+            <div class="prog-label"><span>SYSTEM INTEGRITY</span><span>87%</span></div>
+            <div class="prog-bar"><div class="prog-fill green"></div></div>
+            <div class="prog-label"><span>EVIDENCE SECURED</span><span>64%</span></div>
+            <div class="prog-bar"><div class="prog-fill cyan"></div></div>
+            <div class="prog-label"><span>THREAT MONITORING</span><span>ACTIVE</span></div>
+            <div class="prog-bar"><div class="prog-fill orange"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     ABOUT SECTION
+============================== -->
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// ABOUT BLACKHATDEFENDERS</div>
+      <h2 class="section-title">Our <span>Mission</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          <strong style="color:var(--accent-cyan)">BlackHatDefenders</strong> is a cybersecurity and digital forensics organization dedicated to empowering cybercrime victims. We bridge the gap between victims and law enforcement by providing tamper-proof digital evidence collection tools.
+        </p>
+        <p>
+          Our platform leverages industry-standard cryptographic hashing, timestamping, and chain-of-custody documentation to ensure evidence integrity from collection to courtroom.
+        </p>
+        <ul class="feature-list">
+          <li><i class="fas fa-check-circle"></i> SHA-256 hash generation for every uploaded file — tamper detection guaranteed</li>
+          <li><i class="fas fa-check-circle"></i> Chronological evidence timeline with UTC timestamps</li>
+          <li><i class="fas fa-check-circle"></i> Automated forensic PDF report generation</li>
+          <li><i class="fas fa-check-circle"></i> Support for phishing, fraud, harassment, identity theft cases</li>
+          <li><i class="fas fa-check-circle"></i> Hash verification module for evidence authenticity checks</li>
+        </ul>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <h4><i class="fas fa-magnifying-glass-chart"></i>&nbsp; Digital Forensics</h4>
+          <p>We apply scientific forensic methodologies to digital evidence, ensuring chain of custody and admissibility in legal proceedings.</p>
+        </div>
+        <div class="about-card">
+          <h4><i class="fas fa-shield-virus"></i>&nbsp; Cyber Threat Intelligence</h4>
+          <p>Our analysts track emerging cybercrime tactics and continuously update our detection capabilities to protect victims.</p>
+        </div>
+        <div class="about-card">
+          <h4><i class="fas fa-gavel"></i>&nbsp; Legal Investigation Support</h4>
+          <p>We generate standardized forensic reports that can be submitted directly to cybercrime units and law enforcement agencies.</p>
+        </div>
+        <div class="about-card">
+          <h4><i class="fas fa-lock"></i>&nbsp; Secure Evidence Storage</h4>
+          <p>All evidence metadata is encrypted and stored with redundancy, ensuring integrity and availability throughout investigations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     REPORT CYBER INCIDENT
+============================== -->
+<section id="report">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// INCIDENT REPORTING</div>
+      <h2 class="section-title">Report a <span>Cyber Incident</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="report-form-wrap">
+      <div class="card">
+        <form id="reportForm" novalidate>
+
+          <div class="form-group">
+            <label for="incidentType"><i class="fas fa-tag"></i> Incident Type *</label>
+            <select id="incidentType" required>
+              <option value="">— Select incident type —</option>
+              <option value="phishing">Phishing Attack</option>
+              <option value="fraud">Online Fraud / Scam</option>
+              <option value="identity">Identity Theft</option>
+              <option value="harassment">Cyber Harassment / Stalking</option>
+              <option value="ransomware">Ransomware / Malware</option>
+              <option value="data_breach">Data Breach</option>
+              <option value="other">Other</option>
+            </select>
+            <div class="form-error" id="err-incidentType">Please select an incident type.</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+              <label for="incidentDate"><i class="fas fa-calendar"></i> Date of Incident *</label>
+              <input type="date" id="incidentDate" required/>
+              <div class="form-error" id="err-incidentDate">Please enter the date.</div>
+            </div>
+            <div class="form-group">
+              <label for="incidentTime"><i class="fas fa-clock"></i> Time (approx.)</label>
+              <input type="time" id="incidentTime"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="incidentDesc"><i class="fas fa-file-lines"></i> Description of Incident *</label>
+            <textarea id="incidentDesc" rows="5" placeholder="Describe what happened in detail. Include any suspicious links, account names, messages, or transaction IDs..." required></textarea>
+            <div class="form-error" id="err-incidentDesc">Please provide a description (min 30 characters).</div>
+          </div>
+
+          <div class="form-group">
+            <label for="victimEmail"><i class="fas fa-envelope"></i> Victim Contact Email *</label>
+            <input type="email" id="victimEmail" placeholder="your@email.com" required/>
+            <div class="form-error" id="err-victimEmail">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="suspectInfo"><i class="fas fa-user-secret"></i> Suspect Information (optional)</label>
+            <input type="text" id="suspectInfo" placeholder="Username, phone number, URL, account, etc."/>
+          </div>
+
+          <button type="submit" class="btn btn-danger btn-full" style="margin-top:0.5rem;">
+            <i class="fas fa-paper-plane"></i> Submit Incident Report
+          </button>
+
+          <div class="form-success" id="reportSuccess">
+            <i class="fas fa-circle-check"></i> &nbsp;Incident report submitted successfully. Reference ID: <strong id="refId"></strong>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     EVIDENCE UPLOAD SECTION
+============================== -->
+<section id="upload">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// EVIDENCE COLLECTION</div>
+      <h2 class="section-title">Upload <span>Evidence</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="upload-grid">
+      <!-- File Upload -->
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--accent-cyan);margin-bottom:1.2rem;letter-spacing:0.05em;"><i class="fas fa-file-arrow-up"></i>&nbsp; Upload Files</h3>
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" multiple accept="image/*,.pdf,.eml,.msg,.txt,.csv,.json,.html"/>
+          <i class="fas fa-cloud-arrow-up" style="color:var(--accent-cyan);"></i>
+          <h4>Drag & Drop files here</h4>
+          <p>or click to browse — Screenshots, PDFs, Emails, Chat logs, Receipts</p>
+          <p style="margin-top:0.5rem;color:var(--accent-cyan);font-size:0.75rem;">Supported: JPG, PNG, PDF, EML, MSG, TXT, CSV</p>
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:0.5rem;">
+          <label style="display:none;"></label>
+          <button class="btn btn-secondary btn-full" onclick="document.getElementById('fileInput').click()">
+            <i class="fas fa-folder-open"></i> Browse Files
+          </button>
+        </div>
+      </div>
+
+      <!-- URL Evidence -->
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--accent-cyan);margin-bottom:1.2rem;letter-spacing:0.05em;"><i class="fas fa-link"></i>&nbsp; Log Suspicious URL</h3>
+        <div class="form-group">
+          <label><i class="fas fa-globe"></i> Suspicious / Phishing URL</label>
+          <div class="url-input-wrap">
+            <input type="url" id="suspiciousUrl" placeholder="https://phishing-example.com/fake-login"/>
+            <button class="btn btn-secondary" onclick="addUrl()" style="white-space:nowrap;"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-note-sticky"></i> URL Description</label>
+          <input type="text" id="urlDesc" placeholder="e.g. Fake banking site from phishing email"/>
+        </div>
+        <button class="btn btn-outline-green btn-full" onclick="addUrl()">
+          <i class="fas fa-shield-halved"></i> Log Suspicious URL
+        </button>
+
+        <div style="margin-top:2rem;">
+          <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--accent-cyan);margin-bottom:0.8rem;letter-spacing:0.05em;"><i class="fas fa-info-circle"></i>&nbsp; Accepted Evidence Types</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.4rem;">
+            <li style="font-size:0.82rem;color:var(--text-secondary);display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-image" style="color:var(--accent-green);width:14px;"></i> Screenshots (PNG, JPG, WEBP)</li>
+            <li style="font-size:0.82rem;color:var(--text-secondary);display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-envelope" style="color:var(--accent-cyan);width:14px;"></i> Email files (EML, MSG)</li>
+            <li style="font-size:0.82rem;color:var(--text-secondary);display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-file-pdf" style="color:var(--accent-orange);width:14px;"></i> PDF documents</li>
+            <li style="font-size:0.82rem;color:var(--text-secondary);display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-comments" style="color:var(--accent-green);width:14px;"></i> Chat screenshots</li>
+            <li style="font-size:0.82rem;color:var(--text-secondary);display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-receipt" style="color:var(--accent-cyan);width:14px;"></i> Transaction receipts</li>
+            <li style="font-size:0.82rem;color:var(--text-secondary);display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-link" style="color:var(--accent-red);width:14px;"></i> Suspicious URLs (above)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Evidence Table -->
+    <div style="margin-top:2rem;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap;gap:1rem;">
+          <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--accent-cyan);letter-spacing:0.05em;"><i class="fas fa-table"></i>&nbsp; Evidence Dashboard</h3>
+          <span id="evidenceCount" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);">0 items collected</span>
+        </div>
+        <div class="evidence-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>File Name / URL</th>
+                <th>Type</th>
+                <th>Size</th>
+                <th>Timestamp (UTC)</th>
+                <th>SHA-256 Hash</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="evidenceTableBody">
+              <!-- Evidence rows injected by JS -->
+            </tbody>
+          </table>
+          <div class="empty-state" id="emptyEvidence">
+            <i class="fas fa-box-open"></i>
+            No evidence uploaded yet. Upload files or log a URL above.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     EVIDENCE TIMELINE
+============================== -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// CHRONOLOGICAL LOG</div>
+      <h2 class="section-title">Evidence <span>Timeline</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div id="timelineWrap" class="timeline-wrap">
+      <div class="empty-state" id="emptyTimeline">
+        <i class="fas fa-timeline"></i>
+        Timeline is empty. Upload evidence to populate the timeline.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     GENERATE FORENSIC REPORT
+============================== -->
+<section id="forensic">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// FORENSIC DOCUMENTATION</div>
+      <h2 class="section-title">Generate <span>Forensic Report</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="forensic-inner">
+      <p>
+        Generate a comprehensive, downloadable forensic report including incident summary, evidence inventory, SHA-256 hash values, and UTC timestamps — formatted for law enforcement submission.
+      </p>
+
+      <!-- Live report preview -->
+      <div class="report-preview" id="reportPreview">
+        <div class="report-line-green">═══════════════════════════════════════════</div>
+        <div class="report-line-cyan">  BLACKHATDEFENDERS — FORENSIC REPORT</div>
+        <div class="report-line-green">═══════════════════════════════════════════</div>
+        <div class="report-line-dim">  Generated: <span id="rp-generated">—</span></div>
+        <div class="report-line-dim">  Case Reference: <span id="rp-caseref">BHD-PENDING</span></div>
+        <div class="report-line-dim">  Incident Type: <span id="rp-type">—</span></div>
+        <div class="report-line-dim">  Victim Email: <span id="rp-email">—</span></div>
+        <div class="report-line-dim">───────────────────────────────────────────</div>
+        <div class="report-line-cyan">  EVIDENCE SUMMARY</div>
+        <div class="report-line-dim">───────────────────────────────────────────</div>
+        <div id="rp-evidence-list" style="color:var(--text-secondary);">  [No evidence collected yet]</div>
+        <div class="report-line-dim">───────────────────────────────────────────</div>
+        <div class="report-line-green">  Total Evidence Items: <span id="rp-total">0</span></div>
+        <div class="report-line-green">═══════════════════════════════════════════</div>
+      </div>
+
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="generateReport()">
+          <i class="fas fa-file-pdf"></i> Download PDF Report
+        </button>
+        <button class="btn btn-secondary" onclick="updateReportPreview()">
+          <i class="fas fa-rotate"></i> Refresh Preview
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     VERIFY EVIDENCE HASH
+============================== -->
+<section id="verify">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// INTEGRITY VERIFICATION</div>
+      <h2 class="section-title">Verify <span>Evidence Hash</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="verify-grid">
+      <!-- Upload file to verify -->
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--accent-cyan);margin-bottom:1.2rem;letter-spacing:0.05em;"><i class="fas fa-file-shield"></i>&nbsp; Verify File Integrity</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.2rem;line-height:1.6;">Upload a file to compute its SHA-256 hash and compare it against your stored evidence records.</p>
+
+        <div class="form-group">
+          <label><i class="fas fa-upload"></i> Upload File to Verify</label>
+          <input type="file" id="verifyFileInput" onchange="computeVerifyHash()"/>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-hashtag"></i> Computed Hash</label>
+          <input type="text" id="computedHash" readonly placeholder="Upload a file to compute hash..." style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-cyan);"/>
+        </div>
+
+        <button class="btn btn-secondary btn-full" onclick="verifyHash()">
+          <i class="fas fa-magnifying-glass"></i> Verify Against Evidence Store
+        </button>
+
+        <div class="verify-result" id="verifyResult"></div>
+      </div>
+
+      <!-- Manual hash input -->
+      <div class="card">
+        <h3 style="font-family:var(--font-display);font-size:1rem;color:var(--accent-cyan);margin-bottom:1.2rem;letter-spacing:0.05em;"><i class="fas fa-keyboard"></i>&nbsp; Manual Hash Verification</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.2rem;line-height:1.6;">Paste a SHA-256 hash value directly to check it against stored evidence.</p>
+
+        <div class="form-group">
+          <label><i class="fas fa-hashtag"></i> SHA-256 Hash to Verify</label>
+          <input type="text" id="manualHash" placeholder="Paste 64-character SHA-256 hash..." style="font-family:var(--font-mono);font-size:0.78rem;"/>
+        </div>
+
+        <button class="btn btn-outline-green btn-full" onclick="verifyManualHash()">
+          <i class="fas fa-shield-check"></i> Verify Hash
+        </button>
+
+        <div class="verify-result" id="manualVerifyResult"></div>
+
+        <div style="margin-top:1.5rem;background:var(--bg-primary);border:1px solid var(--border);border-radius:6px;padding:1rem;">
+          <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-dim);margin-bottom:0.6rem;letter-spacing:0.1em;">STORED HASHES IN EVIDENCE VAULT</div>
+          <div id="storedHashList" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-secondary);line-height:2;">
+            <span style="color:var(--text-dim);">No evidence stored yet.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     CONTACT SECTION
+============================== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">// OFFICIAL PRESENCE</div>
+      <h2 class="section-title">Visit <span>BlackHatDefenders</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-inner">
+      <p>
+        For professional consultations, partnership inquiries, or to learn more about our cybersecurity services and resources, visit the official BlackHatDefenders website.
+      </p>
+      <a href="https://blackhatdefenders-prog.github.io/Naruto-/" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+        <i class="fas fa-globe"></i>
+        <span>Visit BlackHatDefenders Official Website</span>
+        <span style="display:block;color:var(--text-secondary);font-size:0.78rem;font-family:var(--font-mono);margin-top:0.4rem;font-weight:400;">blackhatdefenders-prog.github.io</span>
+      </a>
+
+      <div style="margin-top:2rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+        <a href="https://blackhatdefenders-prog.github.io/Naruto-/" target="_blank" class="btn btn-primary">
+          <i class="fas fa-arrow-up-right-from-square"></i> Go to Official Website
+        </a>
+        <a href="#report" class="btn btn-secondary">
+          <i class="fas fa-triangle-exclamation"></i> Report an Incident
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     FOOTER
+============================== -->
+<footer>
+  <div class="footer-logo"><i class="fas fa-shield-halved"></i> BlackHatDefenders</div>
+  <div class="footer-tagline">// CYBER FORENSICS · DIGITAL EVIDENCE · INVESTIGATION SUPPORT</div>
+  <div class="footer-copy">&copy; 2025 BlackHatDefenders. Cyber Crime Evidence Collection Portal. All rights reserved.</div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<!-- ==============================
+     JAVASCRIPT
+============================== -->
+<script>
+  // ==============================
+  // MATRIX RAIN BACKGROUND
+  // ==============================
+  (function initMatrix() {
+    const canvas = document.getElementById('matrix-canvas');
+    const ctx = canvas.getContext('2d');
+    let cols, drops;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      cols = Math.floor(canvas.width / 18);
+      drops = new Array(cols).fill(1);
+    }
+
+    // Katakana and binary characters for the rain
+    const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF';
+
+    function drawMatrix() {
+      ctx.fillStyle = 'rgba(2, 11, 18, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#00ff9d';
+      ctx.font = '14px Share Tech Mono';
+      for (let i = 0; i < drops.length; i++) {
+        const char = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(char, i * 18, drops[i] * 18);
+        if (drops[i] * 18 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    setInterval(drawMatrix, 60);
+  })();
+
+  // ==============================
+  // NAVIGATION
+  // ==============================
+  function toggleMobile() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ==============================
+  // EVIDENCE STORE — in-memory storage
+  // ==============================
+  let evidenceStore = []; // Array of evidence objects
+  let incidentReport = {}; // Submitted incident data
+
+  // ==============================
+  // TOAST NOTIFICATION
+  // ==============================
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerHTML = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // ==============================
+  // SHA-256 HASH COMPUTATION
+  // Using Web Crypto API (built into browsers)
+  // ==============================
+  async function computeSHA256(buffer) {
+    const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  // Compute hash of a File object
+  async function hashFile(file) {
+    const buffer = await file.arrayBuffer();
+    return computeSHA256(buffer);
+  }
+
+  // Compute hash of a string (for URLs)
+  async function hashString(str) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(str);
+    return computeSHA256(data);
+  }
+
+  // ==============================
+  // FILE SIZE FORMATTER
+  // ==============================
+  function formatSize(bytes) {
+    if (bytes === 0) return '—';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  // Get UTC timestamp string
+  function nowUTC() {
+    return new Date().toISOString().replace('T', ' ').substring(0, 19) + ' UTC';
+  }
+
+  // Get file type badge
+  function getTypeBadge(name) {
+    const ext = name.split('.').pop().toLowerCase();
+    if (['jpg','jpeg','png','webp','gif','bmp'].includes(ext)) return ['screenshot', 'badge-green'];
+    if (['pdf'].includes(ext)) return ['pdf', 'badge-orange'];
+    if (['eml','msg'].includes(ext)) return ['email', 'badge-cyan'];
+    if (['txt','csv','json','html'].includes(ext)) return ['document', 'badge-cyan'];
+    if (name.startsWith('URL::')) return ['url', 'badge-orange'];
+    return ['file', 'badge-cyan'];
+  }
+
+  // ==============================
+  // ADD EVIDENCE TO TABLE & TIMELINE
+  // ==============================
+  function renderEvidence() {
+    const tbody = document.getElementById('evidenceTableBody');
+    const empty = document.getElementById('emptyEvidence');
+    const countEl = document.getElementById('evidenceCount');
+
+    tbody.innerHTML = '';
+    if (evidenceStore.length === 0) {
+      empty.style.display = 'block';
+      countEl.textContent = '0 items collected';
+    } else {
+      empty.style.display = 'none';
+      countEl.textContent = evidenceStore.length + ' item(s) collected';
+      evidenceStore.forEach((ev, idx) => {
+        const [typeLabel, typeClass] = getTypeBadge(ev.name);
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td style="color:var(--text-dim)">${idx + 1}</td>
+          <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${ev.name}">${ev.name}</td>
+          <td><span class="badge ${typeClass}">${typeLabel}</span></td>
+          <td>${ev.size}</td>
+          <td>${ev.timestamp}</td>
+          <td><span class="hash-val" title="${ev.hash}" onclick="copyHash('${ev.hash}')">${ev.hash.substring(0,16)}…</span></td>
+          <td><button class="del-btn" onclick="removeEvidence(${idx})" title="Remove"><i class="fas fa-trash-can"></i></button></td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    renderTimeline();
+    updateReportPreview();
+    updateStoredHashes();
+    updateStats();
+  }
+
+  // Copy hash to clipboard
+  function copyHash(hash) {
+    navigator.clipboard.writeText(hash).then(() => showToast('<i class="fas fa-copy"></i> &nbsp;Hash copied to clipboard'));
+  }
+
+  // Remove evidence item
+  function removeEvidence(idx) {
+    evidenceStore.splice(idx, 1);
+    renderEvidence();
+    showToast('<i class="fas fa-trash-can"></i> &nbsp;Evidence item removed');
+  }
+
+  // ==============================
+  // FILE DROP ZONE & INPUT
+  // ==============================
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', async e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    await processFiles(e.dataTransfer.files);
+  });
+
+  fileInput.addEventListener('change', async () => {
+    await processFiles(fileInput.files);
+    fileInput.value = ''; // Reset input so same file can be re-selected
+  });
+
+  // Process uploaded files: compute hash, add to store
+  async function processFiles(files) {
+    for (const file of files) {
+      showToast(`<i class="fas fa-spinner spin"></i> &nbsp;Hashing: ${file.name}`);
+      try {
+        const hash = await hashFile(file);
+        evidenceStore.push({
+          name: file.name,
+          size: formatSize(file.size),
+          timestamp: nowUTC(),
+          hash: hash,
+          type: 'file'
+        });
+      } catch(e) {
+        showToast(`<i class="fas fa-circle-exclamation"></i> &nbsp;Failed to hash ${file.name}`);
+      }
+    }
+    renderEvidence();
+    showToast(`<i class="fas fa-check-circle"></i> &nbsp;${files.length} file(s) added to evidence vault`);
+  }
+
+  // ==============================
+  // ADD SUSPICIOUS URL AS EVIDENCE
+  // ==============================
+  async function addUrl() {
+    const urlInput = document.getElementById('suspiciousUrl');
+    const descInput = document.getElementById('urlDesc');
+    const url = urlInput.value.trim();
+    const desc = descInput.value.trim();
+
+    if (!url) {
+      showToast('<i class="fas fa-triangle-exclamation"></i> &nbsp;Please enter a URL');
+      return;
+    }
+
+    showToast('<i class="fas fa-spinner spin"></i> &nbsp;Hashing URL...');
+    const hash = await hashString(url);
+    const label = 'URL::' + (desc || url).substring(0, 40) + (url.length > 40 ? '…' : '');
+
+    evidenceStore.push({
+      name: label,
+      size: url.length + ' chars',
+      timestamp: nowUTC(),
+      hash: hash,
+      type: 'url',
+      url: url
+    });
+
+    urlInput.value = '';
+    descInput.value = '';
+    renderEvidence();
+    showToast('<i class="fas fa-link"></i> &nbsp;Suspicious URL logged and hashed');
+  }
+
+  // ==============================
+  // RENDER TIMELINE
+  // ==============================
+  function renderTimeline() {
+    const wrap = document.getElementById('timelineWrap');
+    const empty = document.getElementById('emptyTimeline');
+
+    // Clear current items (keep empty state div)
+    const items = wrap.querySelectorAll('.timeline-item');
+    items.forEach(i => i.remove());
+
+    if (evidenceStore.length === 0) {
+      empty.style.display = 'block';
+      return;
+    }
+
+    empty.style.display = 'none';
+
+    // Sort by timestamp (newest first since we always push)
+    const sorted = [...evidenceStore].reverse();
+
+    sorted.forEach((ev) => {
+      const [typeLabel, typeClass] = getTypeBadge(ev.name);
+      const div = document.createElement('div');
+      div.className = 'timeline-item';
+      div.innerHTML = `
+        <div class="tl-header">
+          <span class="tl-name"><i class="fas fa-file-shield" style="color:var(--accent-cyan);margin-right:0.4rem;"></i>${ev.name}</span>
+          <span class="tl-time">${ev.timestamp}</span>
+        </div>
+        <div class="tl-meta">
+          <span class="badge ${typeClass}">${typeLabel}</span>
+          <span class="badge" style="background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text-dim);">${ev.size}</span>
+        </div>
+        <div class="tl-hash">SHA-256: ${ev.hash}</div>
+      `;
+      wrap.insertBefore(div, empty);
+    });
+  }
+
+  // ==============================
+  // UPDATE STORED HASH LIST (Verify Section)
+  // ==============================
+  function updateStoredHashes() {
+    const el = document.getElementById('storedHashList');
+    if (evidenceStore.length === 0) {
+      el.innerHTML = '<span style="color:var(--text-dim);">No evidence stored yet.</span>';
+      return;
+    }
+    el.innerHTML = evidenceStore.map(ev =>
+      `<div style="display:flex;justify-content:space-between;gap:1rem;margin-bottom:0.2rem;">
+        <span style="color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">${ev.name.substring(0,25)}…</span>
+        <span style="color:var(--accent-cyan);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px;">${ev.hash.substring(0,12)}…</span>
+       </div>`
+    ).join('');
+  }
+
+  // ==============================
+  // UPDATE STATS COUNTERS
+  // ==============================
+  function updateStats() {
+    document.getElementById('statEvidence').textContent = evidenceStore.length;
+  }
+
+  // Animate counter from 0
+  function animateCounter(el, target) {
+    let current = 0;
+    const step = Math.ceil(target / 30);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current;
+      if (current >= target) clearInterval(timer);
+    }, 50);
+  }
+
+  // ==============================
+  // INCIDENT REPORT FORM SUBMISSION
+  // ==============================
+  document.getElementById('reportForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    // Validate: Incident Type
+    const type = document.getElementById('incidentType').value;
+    if (!type) { showError('incidentType', true); valid = false; }
+    else showError('incidentType', false);
+
+    // Validate: Date
+    const date = document.getElementById('incidentDate').value;
+    if (!date) { showError('incidentDate', true); valid = false; }
+    else showError('incidentDate', false);
+
+    // Validate: Description (min 30 chars)
+    const desc = document.getElementById('incidentDesc').value.trim();
+    if (desc.length < 30) { showError('incidentDesc', true); valid = false; }
+    else showError('incidentDesc', false);
+
+    // Validate: Email
+    const email = document.getElementById('victimEmail').value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) { showError('victimEmail', true); valid = false; }
+    else showError('victimEmail', false);
+
+    if (!valid) return;
+
+    // Store report data
+    incidentReport = {
+      type: document.querySelector('#incidentType option:checked').text,
+      date: date,
+      time: document.getElementById('incidentTime').value || 'Unknown',
+      desc: desc,
+      email: email,
+      suspect: document.getElementById('suspectInfo').value.trim() || 'N/A',
+      submittedAt: nowUTC()
+    };
+
+    // Generate reference ID
+    const refId = 'BHD-' + Date.now().toString(36).toUpperCase();
+    document.getElementById('refId').textContent = refId;
+    document.getElementById('reportSuccess').classList.add('show');
+
+    // Update stat
+    const cases = parseInt(document.getElementById('statCases').textContent) + 1;
+    document.getElementById('statCases').textContent = cases;
+
+    updateReportPreview();
+    showToast('<i class="fas fa-circle-check"></i> &nbsp;Incident report submitted. Ref: ' + refId);
+  });
+
+  function showError(fieldId, show) {
+    const err = document.getElementById('err-' + fieldId);
+    if (err) err.classList.toggle('show', show);
+  }
+
+  // ==============================
+  // GENERATE FORENSIC REPORT (PDF via print)
+  // Using browser's built-in PDF print
+  // ==============================
+  function generateReport() {
+    if (evidenceStore.length === 0 && Object.keys(incidentReport).length === 0) {
+      showToast('<i class="fas fa-triangle-exclamation"></i> &nbsp;No incident or evidence data to report.');
+      return;
+    }
+
+    // Build report HTML for a new print window
+    const report = incidentReport;
+    const evidenceRows = evidenceStore.map((ev, i) =>
+      `<tr>
+        <td>${i+1}</td>
+        <td>${ev.name}</td>
+        <td>${ev.size}</td>
+        <td>${ev.timestamp}</td>
+        <td style="font-family:monospace;font-size:10px;word-break:break-all;">${ev.hash}</td>
+       </tr>`
+    ).join('');
+
+    const html = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<title>BlackHatDefenders Forensic Report</title>
+<style>
+  body { font-family: 'Courier New', monospace; color: #000; background: #fff; padding: 40px; font-size: 12px; }
+  h1 { font-size: 20px; text-align: center; border-bottom: 3px solid #000; padding-bottom: 10px; }
+  h2 { font-size: 14px; border-bottom: 1px solid #aaa; padding-bottom: 4px; margin-top: 24px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; font-size: 10px; }
+  th { background: #eee; }
+  .header-meta { display: flex; justify-content: space-between; margin: 16px 0; font-size: 11px; color: #444; }
+  .footer { text-align: center; margin-top: 40px; font-size: 10px; color: #666; border-top: 1px solid #ddd; padding-top: 12px; }
+  .logo { text-align: center; font-size: 16px; letter-spacing: 3px; font-weight: bold; color: #000; }
+</style>
+</head>
+<body>
+<div class="logo">⬛ BLACKHATDEFENDERS</div>
+<h1>CYBER CRIME FORENSIC REPORT</h1>
+<div class="header-meta">
+  <span>Generated: ${nowUTC()}</span>
+  <span>Classification: CONFIDENTIAL</span>
+</div>
+
+<h2>1. INCIDENT SUMMARY</h2>
+<table>
+  <tr><th>Field</th><th>Details</th></tr>
+  <tr><td>Incident Type</td><td>${report.type || 'Not reported'}</td></tr>
+  <tr><td>Date of Incident</td><td>${report.date || 'Not reported'}</td></tr>
+  <tr><td>Time of Incident</td><td>${report.time || 'Not reported'}</td></tr>
+  <tr><td>Victim Email</td><td>${report.email || 'Not reported'}</td></tr>
+  <tr><td>Suspect Info</td><td>${report.suspect || 'N/A'}</td></tr>
+  <tr><td>Report Submitted</td><td>${report.submittedAt || 'N/A'}</td></tr>
+</table>
+
+${report.desc ? `<h2>2. INCIDENT DESCRIPTION</h2><p style="border:1px solid #ddd;padding:12px;line-height:1.8;">${report.desc}</p>` : ''}
+
+<h2>${report.desc ? '3' : '2'}. EVIDENCE INVENTORY</h2>
+${evidenceStore.length > 0 ? `
+<table>
+  <tr><th>#</th><th>File / URL</th><th>Size</th><th>Timestamp (UTC)</th><th>SHA-256 Hash</th></tr>
+  ${evidenceRows}
+</table>` : '<p style="color:#666;">No evidence items collected.</p>'}
+
+<h2>VERIFICATION NOTICE</h2>
+<p>All SHA-256 hash values were computed at the time of upload using the Web Crypto API (SHA-256 algorithm). These hashes can be used to verify evidence integrity. Any modification to the original files will result in a different hash value.</p>
+
+<h2>TOTALS</h2>
+<table>
+  <tr><td>Total Evidence Items</td><td><strong>${evidenceStore.length}</strong></td></tr>
+  <tr><td>Hash Algorithm</td><td>SHA-256 (FIPS 180-4)</td></tr>
+  <tr><td>Timestamp Standard</td><td>ISO 8601 / UTC</td></tr>
+</table>
+
+<div class="footer">
+  This report was generated by the BlackHatDefenders Cyber Crime Evidence Collection Portal.<br/>
+  For official use — BlackHatDefenders Forensic Division | blackhatdefenders-prog.github.io
+</div>
+</body>
+</html>`;
+
+    const win = window.open('', '_blank');
+    win.document.write(html);
+    win.document.close();
+    win.focus();
+    setTimeout(() => win.print(), 500);
+    showToast('<i class="fas fa-file-pdf"></i> &nbsp;Forensic report ready for download');
+  }
+
+  // ==============================
+  // UPDATE REPORT PREVIEW
+  // ==============================
+  function updateReportPreview() {
+    document.getElementById('rp-generated').textContent = nowUTC();
+    document.getElementById('rp-type').textContent = incidentReport.type || '—';
+    document.getElementById('rp-email').textContent = incidentReport.email || '—';
+    document.getElementById('rp-total').textContent = evidenceStore.length;
+
+    if (incidentReport.submittedAt) {
+      document.getElementById('rp-caseref').textContent = 'BHD-' + Date.now().toString(36).toUpperCase().substring(0, 8);
+    }
+
+    const listEl = document.getElementById('rp-evidence-list');
+    if (evidenceStore.length === 0) {
+      listEl.innerHTML = '  [No evidence collected yet]';
+    } else {
+      listEl.innerHTML = evidenceStore.map((ev, i) =>
+        `  ${(i+1).toString().padStart(2,'0')}. ${ev.name.substring(0,30).padEnd(32)} | ${ev.timestamp}\n      SHA256: ${ev.hash}`
+      ).join('\n');
+    }
+  }
+
+  // ==============================
+  // VERIFY HASH — File Upload
+  // ==============================
+  async function computeVerifyHash() {
+    const input = document.getElementById('verifyFileInput');
+    const hashEl = document.getElementById('computedHash');
+    if (!input.files[0]) return;
+
+    hashEl.value = 'Computing...';
+    const hash = await hashFile(input.files[0]);
+    hashEl.value = hash;
+  }
+
+  function verifyHash() {
+    const hash = document.getElementById('computedHash').value.trim();
+    const result = document.getElementById('verifyResult');
+
+    if (!hash || hash === 'Computing...') {
+      showToast('<i class="fas fa-triangle-exclamation"></i> &nbsp;Please upload a file first');
+      return;
+    }
+
+    const found = evidenceStore.find(ev => ev.hash === hash);
+    result.className = 'verify-result';
+
+    if (found) {
+      result.classList.add('match');
+      result.innerHTML = `<i class="fas fa-circle-check"></i> &nbsp;HASH MATCHED<br/>File: ${found.name}<br/>Logged: ${found.timestamp}`;
+    } else {
+      result.classList.add('no-match');
+      result.innerHTML = `<i class="fas fa-circle-xmark"></i> &nbsp;NO MATCH FOUND<br/>This hash is not in the evidence vault. The file may have been tampered with, or was not previously uploaded.`;
+    }
+  }
+
+  function verifyManualHash() {
+    const hash = document.getElementById('manualHash').value.trim();
+    const result = document.getElementById('manualVerifyResult');
+
+    if (!hash || hash.length !== 64) {
+      showToast('<i class="fas fa-triangle-exclamation"></i> &nbsp;Please enter a valid 64-character SHA-256 hash');
+      return;
+    }
+
+    const found = evidenceStore.find(ev => ev.hash === hash);
+    result.className = 'verify-result';
+
+    if (found) {
+      result.classList.add('match');
+      result.innerHTML = `<i class="fas fa-circle-check"></i> &nbsp;HASH MATCHED<br/>File: ${found.name}<br/>Logged: ${found.timestamp}`;
+    } else {
+      result.classList.add('no-match');
+      result.innerHTML = `<i class="fas fa-circle-xmark"></i> &nbsp;NO MATCH FOUND<br/>This hash is not present in the evidence vault.`;
+    }
+  }
+
+  // ==============================
+  // CONSOLE LOG ANIMATION
+  // ==============================
+  const logMessages = [
+    ['09:01:14', 'Monitoring active connections...', 'info'],
+    ['09:02:33', 'New evidence submission detected', 'success'],
+    ['09:03:07', 'Hash verification in progress...', 'info'],
+    ['09:04:45', 'Suspicious URL flagged', 'warning'],
+    ['09:05:12', 'Evidence chain validated', 'success'],
+    ['09:06:28', 'Forensic report generated', 'success'],
+    ['09:07:51', 'Potential phishing pattern found', 'danger'],
+    ['09:08:03', 'Secure upload tunnel active', 'info'],
+  ];
+
+  let logIdx = 0;
+  setInterval(() => {
+    const logEl = document.getElementById('panelLog');
+    if (!logEl) return;
+    const [time, msg, cls] = logMessages[logIdx % logMessages.length];
+    const line = document.createElement('div');
+    line.className = 'log-line';
+    const now = new Date();
+    const ts = now.toTimeString().substring(0,8);
+    line.innerHTML = `<span class="log-time">${ts}</span><span class="log-msg ${cls}">${cls === 'success' ? '[ OK ]' : cls === 'warning' ? '[ !! ]' : cls === 'danger' ? '[ >> ]' : '[ -- ]'} ${msg}</span>`;
+    logEl.appendChild(line);
+    // Keep last 8 lines
+    while (logEl.children.length > 8) logEl.removeChild(logEl.firstChild);
+    logEl.scrollTop = logEl.scrollHeight;
+    logIdx++;
+  }, 3500);
+
+  // ==============================
+  // INIT
+  // ==============================
+  window.addEventListener('DOMContentLoaded', () => {
+    updateReportPreview();
+    // Animate stats on load
+    setTimeout(() => {
+      animateCounter(document.getElementById('statCases'), 0);
+      animateCounter(document.getElementById('statEvidence'), 0);
+    }, 600);
+  });
+</script>
+</body>
+</html>
